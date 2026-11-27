@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://drnnwocolvyes"]
+
+[ext_resource type="PackedScene" uid="uid://ble5vr2ji1ajq" path="res://entities/building_blocks/ice_crack/model.gltf" id="1_b3qyl"]
+
+[node name="Main" type="Node3D" unique_id=2063368509]
+
+[node name="blockbench_export" parent="." unique_id=1493478416 instance=ExtResource("1_b3qyl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1333352, 0, -0.44538355)

@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cgnmxe26ewkxv" path="res://screens/game/levels/locations/death.tscn" id="7_8dh2n"]
 [ext_resource type="PackedScene" uid="uid://n6xdc3yo8sby" path="res://screens/game/levels/locations/level_start.tscn" id="7_asklh"]
 [ext_resource type="PackedScene" uid="uid://do0jcrh8bk7pw" path="res://entities/enemies/morsa/foca.gltf" id="11_bldw7"]
+[ext_resource type="PackedScene" uid="uid://ble5vr2ji1ajq" path="res://entities/building_blocks/ice_crack/model.gltf" id="11_pbqld"]
 [ext_resource type="PackedScene" uid="uid://b0maoyrj68a8e" path="res://entities/misc/floor/suelo.tscn" id="13_373ca"]
 [ext_resource type="PackedScene" uid="uid://njsj7xki7cmh" path="res://entities/objects/diving_helmet/main.tscn" id="13_pbqld"]
 [ext_resource type="PackedScene" uid="uid://btvt5awjlmp6k" path="res://entities/misc/iglu/iglu.tscn" id="14_373ca"]
@@ -107,7 +108,7 @@ transform = Transform3D(1, 0, 0, 0, 3, 0, 0, 0, 21, 0, -1.5, 0)
 skeleton = NodePath("../..")
 
 [node name="ice_block10" parent="Blocks" unique_id=447314089 instance=ExtResource("15_syhxd")]
-transform = Transform3D(1, 0, 0, 0, 3, 0, 0, 0, 21, -6.0615726, -1.5, 0)
+transform = Transform3D(1, 0, 0, 0, 3, 0, 0, 0, 21, -5.812194, -1.5, 0)
 skeleton = NodePath("../..")
 
 [node name="ice_block2" parent="Blocks" unique_id=895165894 instance=ExtResource("15_syhxd")]
@@ -115,7 +116,7 @@ transform = Transform3D(1, 0, 0, 0, 3, 0, 0, 0, 38.549606, 0, -1.5, -32.887062)
 skeleton = NodePath("../..")
 
 [node name="ice_block11" parent="Blocks" unique_id=1586591897 instance=ExtResource("15_syhxd")]
-transform = Transform3D(1, 0, 0, 0, 3, 0, 0, 0, 38.549606, -6.038722, -1.5, -33)
+transform = Transform3D(1, 0, 0, 0, 3, 0, 0, 0, 38.549606, -5.959246, -1.5, -32.87466)
 skeleton = NodePath("../..")
 
 [node name="ice_block3" parent="Blocks" unique_id=838462438 instance=ExtResource("15_syhxd")]
@@ -196,6 +197,9 @@ skeleton = NodePath("../..")
 [node name="Step14" parent="Blocks" unique_id=1347538649 instance=ExtResource("15_syhxd")]
 transform = Transform3D(1, 0, 0, 0, 5, 0, 0, 0, 30, -5.9674788, -1, -71)
 skeleton = NodePath("../..")
+
+[node name="blockbench_export" parent="Blocks" unique_id=1492970655 instance=ExtResource("11_pbqld")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6516485, -3.5698903, -18.997152)
 
 [node name="Escafandra" parent="." unique_id=780757745 instance=ExtResource("13_pbqld")]
 transform = Transform3D(1, 0, 0, 0, 0.9396926, -0.34202012, 0, 0.34202012, 0.9396926, 0, 5, -105)
