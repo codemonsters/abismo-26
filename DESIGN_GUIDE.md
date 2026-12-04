@@ -1,14 +1,14 @@
-# Guía de escala y diseño — juego del pingüino
+# Guía de escala y diseño
 
-Nov 27, 2026 · @Alejandro
+Última revisión: 27 nov. 2026
 
 **Regla de oro: 1 cubo de Blockbench (16 px) = 1 metro en Godot = 1 casilla del nivel.** Si todo encaja en esa cuadrícula, no hace falta medir nada.
 
-## Las 8 reglas
+## Los 8 mandamientos
 
 1. **16 px = 1 m.** No escaléis nada en Godot. Si algo no cuadra, se arregla en Blockbench.
-2. **Todo lo que choca mide múltiplos de 4 px (0,25 m).** Snap de 4 px en Blockbench y de 0,25 en Godot, siempre activado.
-3. **Todo el juego pasa en Z = 0.** Lo demás va en los planos de profundidad (más abajo) y sin colisiones.
+2. **Todo lo que choca con otros cuerpos, mide múltiplos de 4 px (0,25 m).** Snap de 4 px en Blockbench y de 0,25 en Godot, siempre activado.
+3. **Todo el juego sucede en Z = 0.** Lo demás va en los planos de profundidad (más abajo) y sin colisiones.
 4. **Todos los personajes miran a la derecha** (eje +X de Godot).
 5. **Dónde va el origen:** el pingüino, en el centro del cuerpo (así gira bien al nadar); todo lo demás, en la base, para que se apoye solo en el suelo.
 6. **Colisiones con formas simples, nunca con el modelo.** Caminando, una cápsula; nadando, una esfera (por mucho que gire, nunca se mete en una pared).

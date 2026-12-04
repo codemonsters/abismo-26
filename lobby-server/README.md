@@ -493,6 +493,8 @@ Si quien abandona la habitación es su propietario, esta será destruida, echand
 
 Lo mismo ocurre cuando un jugador se desconecta del servidor (cerrando el juego o por un problema de red) estando en una habitación: en ese caso ``reason`` vale ``"disconnected"`` en ``player_left_current_room`` y ``"owner_disconnected"`` en ``room_destroyed``.
 
+Al desconectarse, el nombre de usuario de un invitado queda libre y cualquier jugador puede volver a usarlo. Para detectar cuanto antes a los clientes que desaparecen sin cerrar la conexión (por ejemplo, porque el juego se cuelga o se pierde la red), el servidor envía un ping WebSocket a cada cliente cada 15 segundos y cierra la conexión de los que no han respondido al anterior. Los clientes no tienen que hacer nada: el protocolo WebSocket responde a los pings automáticamente.
+
 ### get_room_details
 
 Los usuarios logeados pueden solicita al servidor detalles sobre el estado actual de cualquier habitación.
