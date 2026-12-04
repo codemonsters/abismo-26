@@ -75,10 +75,10 @@ func _rollback_tick(delta, _tick, _is_fresh):
 		if not is_on_floor():
 			velocity.y -= gravity * delta
 		if Input.is_action_pressed("ui_up"):
-			if velocity.y < 10 and velocity.y > -10:
-				velocity.y += sin(($blockbench_export.rotation_degrees.x + 90) /360 * 2 * 3.141592) * speed
-			if velocity.x < 10 and velocity.x > -10:
-				velocity.x += cos(($blockbench_export.rotation_degrees.x + 90) /360 * 2 * 3.141592) * speed
+			if velocity.y < 3 and velocity.y > -3:
+				velocity.y += sin(($blockbench_export.rotation_degrees.x + 90) / 180 * 3.141592) * speed
+			if velocity.z < 3 and velocity.z > -3:
+				velocity.z += -cos(($blockbench_export.rotation_degrees.x + 90) / 180 * 3.141592) * speed
 			if weapon == 0:
 				$blockbench_export/AnimationPlayer.play("swim")
 			elif weapon == 1 or weapon == 2:
@@ -94,6 +94,7 @@ func _rollback_tick(delta, _tick, _is_fresh):
 			$blockbench_export.rotation_degrees.x += -5
 		elif Input.is_action_pressed("ui_left"):
 			$blockbench_export.rotation_degrees.x += +5
+		velocity.z = velocity.z * 0.95
 		
 		#if is_on_floor():
 			#if Input.is_action_pressed("up_arrow"):
