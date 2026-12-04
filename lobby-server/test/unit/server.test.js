@@ -138,3 +138,54 @@ describe('startServer', () => {
         assert.equal(other.inbox[0].success, true);
     });
 });
+
+describe('startServer (heartbeat)', () => {
+    let wss, lobby, port, clients;
+    beforeEach(async () => {
+        ({ wss, lobby } = startServer(0, { heartbeatIntervalMs: 20 }));
+        await once(wss, 'listening');
+        port = wss.address().port;
+        clients = [];
+    });
+    afterEach(async () => {
+        for (const c of clients) c.terminate();
+        await new Promise(r => wss.close(r));
+    });
+
+    function client(options) {
+        const c = new WebSocket(`ws://127.0.0.1:${port}`, options);
+        c.inbox = [];
+        c.on('message', raw => c.inbox.push(JSON.parse(raw.toString())));
+        c.on('error', () => {});
+        clients.push(c);
+        return c;
+    }
+
+    async function login(c, username) {
+        await once(c, 'open');
+        c.send(JSON.stringify({ cmd: 'login', data: { username } }));
+        await until(() => c.inbox.length === 1);
+    }
+
+    it('mantiene conectados a los clientes que responden a los pings', async () => {
+        const c = client();
+        await login(c, 'alice');
+        await new Promise(r => setTimeout(r, 150));
+        assert.equal(c.readyState, WebSocket.OPEN);
+        assert.ok(lobby.getPeerByUsername('alice'));
+    });
+
+    it('desconecta a un cliente que no responde y libera su nombre y su habitación', async () => {
+        const zombie = client({ autoPong: false });    // simula un cliente colgado o sin red
+        await login(zombie, 'alice');
+        zombie.send(JSON.stringify({ cmd: 'create_and_join_room', data: { room_name: 'room1' } }));
+        await until(() => lobby.rooms.size === 1);
+
+        await until(() => lobby.peers.size === 0);
+        assert.equal(lobby.rooms.size, 0);
+
+        const other = client();
+        await login(other, 'alice');
+        assert.equal(other.inbox[0].success, true);
+    });
+});
