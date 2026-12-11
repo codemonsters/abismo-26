@@ -2,7 +2,12 @@ extends Node
 
 class_name LobbiesServer
 
-@export var websocket_url = "ws://192.168.0.11:9090"
+@export var websocket_urls: Array[String] = [
+	"ws://127.0.0.1:9090",
+	"ws://192.168.0.10:9090",
+]
+
+const CONNECTION_TIMEOUT := 3.0
 
 signal ls_connection_closed
 signal ls_connected
@@ -18,8 +23,19 @@ signal match_started(host_ip: String, host_port: int, host_username: String)
 
 var _wsc = WebSocketClient.new()
 var _button_pressed_callback
+var _connection_urls: Array[String] = []
+var _connection_url_index := 0
+var _connection_timer: Timer
+var _is_connecting := false
+var _has_connected := false
+var _connection_cancelled := false
 
 func _ready() -> void:
+	_connection_timer = Timer.new()
+	_connection_timer.one_shot = true
+	_connection_timer.wait_time = CONNECTION_TIMEOUT
+	_connection_timer.timeout.connect(_on_connection_timeout)
+	add_child(_connection_timer)
 	_wsc.message_received.connect(on_ls_message_received)
 	_wsc.connected_to_server.connect(on_ls_connected)
 	_wsc.connection_closed.connect(on_ls_connection_closed)
@@ -35,10 +51,47 @@ func _show_modal_window(text, button_text, button_pressed_callback):
 	get_node("/root/Main/ModalWindowRoot/ServerPopup").visible = true
 
 func ls_connect():
+	_connection_urls = websocket_urls.duplicate()
+	_connection_url_index = 0
+	_has_connected = false
+	_connection_cancelled = false
+	_is_connecting = true
 	_show_modal_window("Conectando al servidor...", "Cancelar", on_cancel_pressed)
-	_wsc.connect_to_url(websocket_url)
+	_try_next_connection_url()
+
+func _try_next_connection_url() -> void:
+	if _connection_url_index >= _connection_urls.size():
+		_is_connecting = false
+		_connection_timer.stop()
+		_show_modal_window("No se pudo conectar a ningún servidor.", "Reintentar", ls_connect)
+		return
+
+	var url := _connection_urls[_connection_url_index]
+	_connection_url_index += 1
+	_show_modal_window("Conectando a %s..." % url, "Cancelar", on_cancel_pressed)
+	_wsc.clear()
+	var error := _wsc.connect_to_url(url)
+	if error != OK:
+		print("No se pudo iniciar conexión con %s: %s" % [url, error_string(error)])
+		_try_next_connection_url()
+		return
+	_connection_timer.start()
+
+func _on_connection_timeout() -> void:
+	if not _is_connecting:
+		return
+	print("Tiempo de conexión agotado con %s" % _connection_urls[_connection_url_index - 1])
+	_on_connection_attempt_failed()
+
+func _on_connection_attempt_failed() -> void:
+	if not _is_connecting or _connection_cancelled:
+		return
+	_connection_timer.stop()
+	_try_next_connection_url()
 
 func ls_disconnect():
+	_connection_timer.stop()
+	_is_connecting = false
 	_wsc.close()
 
 func ls_send_message(message):
@@ -53,18 +106,31 @@ func ls_send_command(cmd: String, data: Dictionary = {}):
 	
 func on_ls_connected():
 	print("lobby server: conectado")
+	_connection_timer.stop()
+	_is_connecting = false
+	_has_connected = true
 	get_node("/root/Main/ModalWindowRoot/ServerPopup").visible = false
 	ls_connected.emit()
 	
 func on_ls_connection_closed():
 	print("lobby server: desconectado")
-	ls_connection_closed.emit()
+	_connection_timer.stop()
+	if _is_connecting:
+		_on_connection_attempt_failed()
+	elif _has_connected:
+		_has_connected = false
+		ls_connection_closed.emit()
 	
 func _on_button_pressed() -> void:
 	print("funciona")
 	_button_pressed_callback.call()
 	
 func on_cancel_pressed():
+	if _is_connecting:
+		_connection_cancelled = true
+		_is_connecting = false
+		_connection_timer.stop()
+		_wsc.close()
 	self.visible = false
 
 # Muestra un mensaje informativo en la ventana modal (se cierra con el botón Aceptar)
