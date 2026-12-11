@@ -24,7 +24,7 @@ shape = SubResource("BoxShape3D_dlfi2")
 script = ExtResource("2_qf1b4")
 root = NodePath("..")
 state_properties = Array[String]([":position"])
-input_properties = Array[String](["Input:movement"])
+input_properties = Array[String](["Input:movement", "Input:jump_pressed", "Input:swim_forward", "Input:swim_turn", "Input:weapon_slot", "Input:is_firing"])
 
 [node name="TickInterpolator" type="Node" parent="." unique_id=1611874002 node_paths=PackedStringArray("root")]
 script = ExtResource("3_dkpv5")

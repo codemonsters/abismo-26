@@ -45,15 +45,13 @@ func _spawn(id: int):
 	var avatar = player_scene.instantiate() as Node
 	avatars[id] = avatar
 	avatar.name += " #%d" % id
-	spawn_root.add_child(avatar)
-	
-	# Avatar is always owned by server
+	# Assign authority before add_child: RollbackSynchronizer reads it in _ready().
 	avatar.set_multiplayer_authority(1)
-
-	print("Spawned avatar %s at %s" % [avatar.name, multiplayer.get_unique_id()])
-	
-	# Avatar's input object is owned by player
 	var input = avatar.find_child("Input")
 	if input != null:
 		input.set_multiplayer_authority(id)
+	spawn_root.add_child(avatar)
+
+	print("Spawned avatar %s at %s" % [avatar.name, multiplayer.get_unique_id()])
+	if input != null:
 		print("Set input(%s) ownership to %s" % [input.name, id])

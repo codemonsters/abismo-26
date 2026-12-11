@@ -72,11 +72,12 @@ func _rollback_tick(delta, _tick, _is_fresh):
 					velocity.y = jump_power
 	elif current_level_number >= 1:
 		# Add the gravity.
+		print(sin(($blockbench_export.rotation_degrees.x + 90) / 180 * 3.141592) * speed)
 		if not is_on_floor():
 			velocity.y -= gravity * delta
 		if Input.is_action_pressed("ui_up"):
-			if velocity.y < 3 and velocity.y > -3:
-				velocity.y += sin(($blockbench_export.rotation_degrees.x + 90) / 180 * 3.141592) * speed
+			if velocity.y < 5 and velocity.y > -5:
+				velocity.y = delta * velocity.y + sin(($blockbench_export.rotation_degrees.x + 90) / 180 * 3.141592) * speed 
 			if velocity.z < 3 and velocity.z > -3:
 				velocity.z += -cos(($blockbench_export.rotation_degrees.x + 90) / 180 * 3.141592) * speed
 			if weapon == 0:
