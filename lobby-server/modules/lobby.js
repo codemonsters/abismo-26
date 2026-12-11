@@ -187,7 +187,9 @@ class Lobby {
             });
             console.debug(`"${peer}" ${disconnected ? 'disconnected from' : 'left'} the room "${room.name}"`);
         }
-        this.notifyRoomsChanged(peer);
+        // El propietario también necesita actualizar su lista al volver a ella;
+        // de lo contrario puede conservar la sala que acaba de destruir.
+        this.notifyRoomsChanged();
         return { room, destroyed };
     }
 
