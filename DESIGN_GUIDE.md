@@ -69,6 +69,8 @@ Los bloques del escenario ocupan las 5 casillas, de Z = +1,5 a Z = −3,5. El te
 
 ### Blockbench
 
+Se pueden ajustar los settings individualmente como muestra la siguiente tabla o sino importar los settings que están en [client/resources/blockbench_settings.bbsettings](client/resources/blockbench_settings.bbsettings)
+
 | Dónde | Qué poner | Para qué |
 | --- | --- | --- |
 | Nuevo proyecto | *Generic Model* (modelo genérico) | Sin las limitaciones de los formatos de Minecraft |
