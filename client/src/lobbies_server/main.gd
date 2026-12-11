@@ -4,7 +4,7 @@ class_name LobbiesServer
 
 @export var websocket_urls: Array[String] = [
 	"ws://127.0.0.1:9090",
-	"ws://192.168.0.10:9090",
+	"ws://192.168.0.11:9090",
 ]
 
 const CONNECTION_TIMEOUT := 3.0
