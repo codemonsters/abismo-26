@@ -6,6 +6,8 @@
 
 ## Los 8 mandamientos
 
+Jura por Snoopy que vas a cumplir todo esto:
+
 1. **16 px = 1 m.** No escaléis nada en Godot. Si algo no cuadra, se arregla en Blockbench.
 2. **Todo lo que choca con otros cuerpos, mide múltiplos de 4 px (0,25 m).** Snap de 4 px en Blockbench y de 0,25 en Godot, siempre activado.
 3. **Todo el juego sucede en Z = 0.** Lo demás va en los planos de profundidad (más abajo) y sin colisiones.
