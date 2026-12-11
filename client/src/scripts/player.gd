@@ -61,7 +61,7 @@ func _rollback_tick(delta, _tick, _is_fresh):
 			
 		if is_on_floor():
 			
-			if input.jump_pressed:
+			if Input.is_action_pressed("up_arrow"):
 				if weapon == 0:
 					$blockbench_export/AnimationPlayer.play("jump")
 				elif weapon == 1 or weapon == 2:
@@ -72,11 +72,12 @@ func _rollback_tick(delta, _tick, _is_fresh):
 					velocity.y = jump_power
 	elif current_level_number >= 1:
 		# Add the gravity.
+		print(sin(($blockbench_export.rotation_degrees.x + 90) / 180 * 3.141592) * speed)
 		if not is_on_floor():
 			velocity.y -= gravity * delta
-		if input.swim_forward:
-			if velocity.y < 3 and velocity.y > -3:
-				velocity.y += sin(($blockbench_export.rotation_degrees.x + 90) / 180 * 3.141592) * speed
+		if Input.is_action_pressed("ui_up"):
+			if velocity.y < 5 and velocity.y > -5:
+				velocity.y = delta * velocity.y + sin(($blockbench_export.rotation_degrees.x + 90) / 180 * 3.141592) * speed 
 			if velocity.z < 3 and velocity.z > -3:
 				velocity.z += -cos(($blockbench_export.rotation_degrees.x + 90) / 180 * 3.141592) * speed
 			if weapon == 0:
@@ -90,9 +91,9 @@ func _rollback_tick(delta, _tick, _is_fresh):
 			elif weapon == 1 or weapon == 2:
 				$blockbench_export/AnimationPlayer.play("stand by with gun")
 	
-		if input.swim_turn < 0:
+		if Input.is_action_pressed("ui_right"):
 			$blockbench_export.rotation_degrees.x += -5
-		elif input.swim_turn > 0:
+		elif Input.is_action_pressed("ui_left"):
 			$blockbench_export.rotation_degrees.x += +5
 		velocity.z = velocity.z * 0.95
 		
@@ -107,10 +108,15 @@ func _rollback_tick(delta, _tick, _is_fresh):
 				#else:
 					#velocity.y = jump_power
 				
-	weapon = input.weapon_slot
+	if Input.is_action_pressed("slot1"):
+		weapon = 1
+	elif Input.is_action_pressed("slot2"):
+		weapon = 2
+	else:
+		weapon = 0
 	
 	# vamos a hacer que puedas disparar
-	if input.is_firing:
+	if Input.is_action_pressed("disparar"):
 		disparando.emit()
 	
 	# move_and_slide assumes physics delta
