@@ -77,7 +77,7 @@ func _rollback_tick(delta, _tick, _is_fresh):
 			velocity.y -= gravity * delta
 		if Input.is_action_pressed("ui_up"):
 			if velocity.y < 5 and velocity.y > -5:
-				velocity.y = delta * velocity.y + sin(($blockbench_export.rotation_degrees.x + 90) / 180 * 3.141592) * speed 
+				velocity.y = delta * velocity.y + sin(($blockbench_export.rotation_degrees.x + 90) / 180 * 3.141592) * speed * 0.75 
 			if velocity.z < 3 and velocity.z > -3:
 				velocity.z += -cos(($blockbench_export.rotation_degrees.x + 90) / 180 * 3.141592) * speed
 			if weapon == 0:
