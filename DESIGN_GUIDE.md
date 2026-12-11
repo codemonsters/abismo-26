@@ -14,6 +14,7 @@
 6. **Colisiones con formas simples, nunca con el modelo.** Caminando, una cápsula; nadando, una esfera (por mucho que gire, nunca se mete en una pared).
 7. **Las piezas se tocan, no se pisan.** Nunca dos cosas ocupando el mismo hueco.
 8. **El escenario se hace con GridMap.** Una casilla, una pieza: así es imposible solapar.
+9. **El héroe mira al norte (−Z).** Siempre orientaremos los modelos en Blockbench en función de esto.
 
 ## Medidas para hacer niveles
 
