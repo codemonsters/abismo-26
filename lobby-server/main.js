@@ -5,11 +5,33 @@ const { ProtocolError } = require('./modules/exceptions.js');
 const { getFirstNonLocalIPAddress } = require('./modules/aux.js');
 const { setupFileLogging, parseSize } = require('./modules/logger.js');
 
-function startServer(port) {
+// Cada HEARTBEAT_INTERVAL_MS se envía un ping a cada cliente; si no ha respondido (pong) al ping anterior, se
+// da por muerta la conexión y se cierra. Así se detectan los clientes que desaparecen sin cerrar la conexión
+// (se cuelgan, se cierran a la fuerza, pierden la red...), cuyo evento 'close' podría tardar mucho en llegar, y
+// se liberan cuanto antes su nombre de usuario y su habitación.
+const HEARTBEAT_INTERVAL_MS = 15000;
+
+function startServer(port, { heartbeatIntervalMs = HEARTBEAT_INTERVAL_MS } = {}) {
     const lobby = new Lobby();
     const wss = new WebSocket.Server({ port });
 
+    const heartbeat = setInterval(() => {
+        for (const ws of wss.clients) {
+            if (!ws.isAlive) {
+                console.log('Peer did not answer the heartbeat, terminating its connection');
+                ws.terminate();     // emite 'close', que elimina el peer del lobby
+                continue;
+            }
+            ws.isAlive = false;
+            ws.ping();
+        }
+    }, heartbeatIntervalMs);
+    wss.on('close', () => clearInterval(heartbeat));
+
     wss.on('connection', function connection(ws, req) {
+        ws.isAlive = true;
+        ws.on('pong', () => { ws.isAlive = true; });
+
         let peer;
         try {
             peer = lobby.addPeer(ws, req.socket.remoteAddress.replace('::ffff:', ''));
@@ -64,4 +86,4 @@ if (require.main === module) {
     console.log("Server listening on IP address %s and port %d (ws://%s:%d)", ip, port, ip, port);
 }
 
-module.exports = { startServer, setupLogFileFromEnv };
+module.exports = { startServer, setupLogFileFromEnv, HEARTBEAT_INTERVAL_MS };

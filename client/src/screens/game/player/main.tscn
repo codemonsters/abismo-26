@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://d350u8evihs1u" path="res://addons/netfox/rollback/rollback-synchronizer.gd" id="2_qf1b4"]
 [ext_resource type="Script" uid="uid://dour8fehaaugp" path="res://addons/netfox/tick-interpolator.gd" id="3_dkpv5"]
 [ext_resource type="Script" uid="uid://dr0wqty80sjn7" path="res://scripts/player-input.gd" id="3_g8e4n"]
-[ext_resource type="PackedScene" uid="uid://bxh1wxmearjtg" path="res://screens/game/player/penguin.tscn" id="6_nfp01"]
+[ext_resource type="PackedScene" uid="uid://beg2ivkfdi2nk" path="res://screens/game/player/penguin.tscn" id="6_nfp01"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dlfi2"]
 size = Vector3(1, 1.4661903, 1)

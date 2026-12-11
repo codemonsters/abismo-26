@@ -50,12 +50,15 @@ class Lobby {
         return peer;
     }
 
-    // si el peer estaba en una habitación la abandona (y si era su propietario, la habitación se destruye)
+    // si el peer estaba en una habitación la abandona (y si era su propietario, la habitación se destruye).
+    // Su nombre de usuario queda libre para que otro jugador (o él mismo al reconectarse) pueda usarlo.
+    // TODO: cuando haya usuarios registrados, su perfil se conservará en la base de datos
     removePeer(peer) {
         if (peer.room) {
             this.leaveRoom(peer, true);
         }
         this.peers.delete(peer);
+        peer.username = null;
     }
 
     // sin distinguir mayúsculas y minúsculas

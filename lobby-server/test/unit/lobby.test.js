@@ -465,6 +465,13 @@ describe('Lobby', () => {
             assert.equal(lobby.peers.has(peer), false);
         });
 
+        it('borra el nombre de usuario del peer y lo deja libre', () => {
+            const { lobby, alice } = setupLobby('alice');
+            lobby.removePeer(alice);
+            assert.equal(alice.username, null);
+            assert.equal(lobby.getPeerByUsername('alice'), undefined);
+        });
+
         it('si el peer estaba en una habitación, la abandona como desconectado', () => {
             const { lobby, alice, bob } = setupLobby('alice', 'bob');
             const room = lobby.createRoom(alice, 'room1');
