@@ -4,7 +4,7 @@
 
 **Regla de oro: 1 cubo de Blockbench (16 px) = 1 metro en Godot = 1 casilla del nivel.** Si todo encaja en esa cuadrícula, no hace falta medir nada.
 
-## Los 8 mandamientos
+## Los 9 mandamientos
 
 Jura por Snoopy que vas a cumplir todo esto:
 
