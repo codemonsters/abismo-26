@@ -19,6 +19,11 @@ var weapon = 0
 
 var held_wep_stats: Firearm = null
 
+# Daño recibido fuera del tick de rollback (señales de colisión).
+# Se aplica en el siguiente _rollback_tick para que netfox lo registre en el estado.
+var _pending_damage := 0
+var _pending_knockback = null
+
 
 
 func _ready():
@@ -28,7 +33,21 @@ func _ready():
 		input = $Input
 		
 
+func _process(_delta):
+	# Solo el pingüino de este jugador actualiza la barra de vida del HUD
+	if input != null and input.is_multiplayer_authority():
+		var bar = get_node_or_null("/root/Main/ScreenRoot/current_screen/Environment/Camera3D/hud_canva/ProgressBar")
+		if bar != null:
+			bar.value = life_percentage
+
+
 func _rollback_tick(delta, _tick, _is_fresh):
+	if _pending_knockback != null:
+		life_percentage -= _pending_damage
+		velocity = _pending_knockback
+		_pending_damage = 0
+		_pending_knockback = null
+
 	var gravity = get_parent().get_node("/root/Main/ScreenRoot/current_screen").gravity
 	var current_level_number = get_parent().get_node("/root/Main/ScreenRoot/current_screen").current_level_number
 	
@@ -125,7 +144,9 @@ func _rollback_tick(delta, _tick, _is_fresh):
 
 
 func apply_damage(damage_percentage, vector):
-	#TODO: Comprobar si el pingüino que recibe daño es el local
-	life_percentage -= damage_percentage
-	velocity = vector
-	get_parent().get_node("/root/Main/ScreenRoot/current_screen/Environment/Camera3D/hud_canva/ProgressBar").value = life_percentage
+	# El servidor decide el daño; la vida y la velocidad llegan a los clientes
+	# como estado sincronizado (state_properties del RollbackSynchronizer).
+	if not multiplayer.is_server():
+		return
+	_pending_damage += damage_percentage
+	_pending_knockback = vector
