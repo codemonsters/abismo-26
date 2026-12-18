@@ -22,8 +22,15 @@ func _ready():
 
 
 func _process(delta):
-	if Input.is_action_just_pressed("space"):
-		level_passed.emit()
+	# Solo el servidor puede pasar de nivel, y lo hace en todos los ordenadores a la vez
+	# (si cada uno cambiaba de nivel por su cuenta, los mundos dejaban de coincidir)
+	if Input.is_action_just_pressed("space") and multiplayer.is_server():
+		_pass_level.rpc()
+
+
+@rpc("authority", "call_local", "reliable")
+func _pass_level():
+	level_passed.emit()
 
 
 # Segundos que espera un cliente online antes de conectarse, para dar tiempo al host a abrir el puerto
