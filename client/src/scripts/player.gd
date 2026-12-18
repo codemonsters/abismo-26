@@ -92,9 +92,9 @@ func _rollback_tick(delta, _tick, _is_fresh):
 				$blockbench_export/AnimationPlayer.play("stand by with gun")
 	
 		if Input.is_action_pressed("ui_right"):
-			$blockbench_export.rotation_degrees.x += -5
+			$blockbench_export.rotation_degrees.x += -8
 		elif Input.is_action_pressed("ui_left"):
-			$blockbench_export.rotation_degrees.x += +5
+			$blockbench_export.rotation_degrees.x += +8
 		velocity.z = velocity.z * 0.95
 		
 		#if is_on_floor():
