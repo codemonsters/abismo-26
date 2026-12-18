@@ -10,19 +10,19 @@
 [node name="blockbench_export" unique_id=1005161138 instance=ExtResource("1_bo1dw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.11179757)
 
-[node name="group3" parent="." index="0" unique_id=1028000687]
+[node name="group3" parent="." index="0" unique_id=1871024240]
 transform = Transform3D(-1, 1.219987e-16, 1.0673503e-17, 1.2246472e-16, 0.9961947, 0.08715575, 8.271806e-25, 0.08715575, -0.9961947, 0.1875, 0.325, 0.0625)
 
-[node name="cabeza2" parent="group3" index="0" unique_id=961220550]
+[node name="cabeza2" parent="group3" index="0" unique_id=1515399387]
 transform = Transform3D(1, 0, 0, 0, 0.9961947, -0.08715574, 0, 0.08715574, 0.9961947, -0.0625, 0.7886894, -0.041333124)
 
-[node name="group4" parent="group3/cabeza2" index="0" unique_id=725495288]
+[node name="group4" parent="group3/cabeza2" index="0" unique_id=1315454355]
 transform = Transform3D(1, 0, 0, 0, 0.99904823, 0.043619383, 0, -0.043619383, 0.99904823, 0, 0.1875, 0.3125)
 
-[node name="escafandra" parent="group3/cabeza2" index="1" unique_id=276854784]
+[node name="escafandra" parent="group3/cabeza2" index="1" unique_id=993015704]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, -0.125, 0.1875)
 
-[node name="brazo izq" parent="group3/cuerpo2" parent_id_path=PackedInt32Array(353486516) index="1" unique_id=752847458]
+[node name="brazo izq" parent="group3/cuerpo2" parent_id_path=PackedInt32Array(760220810) index="1" unique_id=1316544887]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, -0.24375, 0.35, -0.03125)
 
 [node name="bazooka" parent="group3/cuerpo2/brazo izq" index="1" unique_id=669702359 instance=ExtResource("2_7pejt")]
@@ -44,11 +44,11 @@ visible = false
 transform = Transform3D(-0.9593795, -0.14845034, 0.23990709, 0.25110626, -0.061687782, 0.965992, -0.12860253, 0.986994, 0.09645873, -0.12912786, -0.3020552, -0.052858174)
 visible = false
 
-[node name="brazo der" parent="group3/cuerpo2" parent_id_path=PackedInt32Array(353486516) index="2" unique_id=371298319]
+[node name="brazo der" parent="group3/cuerpo2" parent_id_path=PackedInt32Array(760220810) index="2" unique_id=2007757109]
 transform = Transform3D(0.99904823, -0.043619383, 0, 0.043619383, 0.99904823, 0, 0, 0, 1, 0.24375, 0.3875, 0)
 
-[node name="group" parent="group3" index="2" unique_id=1025124305]
+[node name="group" parent="group3" index="2" unique_id=905927591]
 transform = Transform3D(0.651298, -0.59683233, 0.46861714, 0.089050345, 0.67340714, 0.73388875, -0.7535787, -0.43624976, 0.49173686, 0.0625, -0.36131063, 0.083666876)
 
-[node name="group2" parent="group3" index="3" unique_id=900872621]
+[node name="group2" parent="group3" index="3" unique_id=1161417089]
 transform = Transform3D(0.64144045, 0.6392422, -0.4241739, -0.14701778, 0.6450826, 0.749836, 0.75295407, -0.41861403, 0.5077621, -0.1875, -0.33631063, 0.021166874)
