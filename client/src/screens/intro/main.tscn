@@ -1,23 +1,23 @@
-[gd_scene load_steps=2 format=3 uid="uid://c0p8xpbdnghop"]
+[gd_scene format=3 uid="uid://c0p8xpbdnghop"]
 
 [ext_resource type="Script" uid="uid://bhw4wclhma12t" path="res://screens/intro/main.gd" id="1_nmosc"]
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=2123861848]
 script = ExtResource("1_nmosc")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=649821342]
 offset_left = 530.0
 offset_top = 556.0
 offset_right = 781.0
 offset_bottom = 608.0
 text = "Click or space to skip, bro"
 
-[node name="Timer" type="Timer" parent="."]
+[node name="Timer" type="Timer" parent="." unique_id=1444882824]
 wait_time = 3.0
 one_shot = true
 autostart = true
 
-[node name="Label" type="Label" parent="Timer"]
+[node name="Label" type="Label" parent="Timer" unique_id=266325875]
 offset_left = 547.0
 offset_top = 102.0
 offset_right = 648.0
