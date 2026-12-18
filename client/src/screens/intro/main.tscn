@@ -1,6 +1,22 @@
 [gd_scene format=3 uid="uid://c0p8xpbdnghop"]
 
 [ext_resource type="Script" uid="uid://bhw4wclhma12t" path="res://screens/intro/main.gd" id="1_nmosc"]
+[ext_resource type="Texture2D" uid="uid://dp4ilih4mufs7" path="res://screens/intro/images/hungry_pengins.jpg" id="2_e2vgx"]
+[ext_resource type="Texture2D" uid="uid://cqpts8tml0i71" path="res://screens/intro/images/pingin_go_for_food.png" id="3_af7mp"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wejfk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_e2vgx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_af7mp")
+}],
+"loop": 2,
+"name": &"intro",
+"speed": 1.0
+}]
 
 [node name="Main" type="Node2D" unique_id=2123861848]
 script = ExtResource("1_nmosc")
@@ -22,5 +38,10 @@ offset_left = 547.0
 offset_top = 102.0
 offset_right = 648.0
 offset_bottom = 148.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=174668705]
+position = Vector2(581, 344)
+sprite_frames = SubResource("SpriteFrames_wejfk")
+animation = &"intro"
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
