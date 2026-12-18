@@ -91,6 +91,14 @@ disparar={
 ]
 }
 
+[layer_names]
+
+3d_physics/layer_1="escenario"
+3d_physics/layer_2="pingüino"
+3d_physics/layer_3="enemigos"
+3d_physics/layer_4="items"
+3d_physics/layer_5="agua"
+
 [physics]
 
 3d/physics_engine="Rapier3D"
