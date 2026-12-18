@@ -60,6 +60,7 @@ func _rollback_tick(delta, _tick, _is_fresh):
 			$blockbench_export.rotation_degrees.y = -180
 			
 		if is_on_floor():
+			
 			if Input.is_action_pressed("up_arrow"):
 				if weapon == 0:
 					$blockbench_export/AnimationPlayer.play("jump")
@@ -71,48 +72,41 @@ func _rollback_tick(delta, _tick, _is_fresh):
 					velocity.y = jump_power
 	elif current_level_number >= 1:
 		# Add the gravity.
+		print(sin(($blockbench_export.rotation_degrees.x + 90) / 180 * 3.141592) * speed)
 		if not is_on_floor():
 			velocity.y -= gravity * delta
-
-		var input_dir = input.movement
-		var direction = (transform.basis * Vector3(0, 0, input_dir.z)).normalized()
-		if direction:
-			velocity.z = direction.z * speed
-			if is_on_floor():
-				if weapon == 0:
-					$blockbench_export/AnimationPlayer.play("swim")
-				elif weapon == 1 or weapon == 2:
-					$blockbench_export/AnimationPlayer.play("swim with gun")
+		if Input.is_action_pressed("ui_up"):
+			if velocity.y < 5 and velocity.y > -5:
+				velocity.y = delta * velocity.y + sin(($blockbench_export.rotation_degrees.x + 90) / 180 * 3.141592) * speed * 0.75 
+			if velocity.z < 3 and velocity.z > -3:
+				velocity.z += -cos(($blockbench_export.rotation_degrees.x + 90) / 180 * 3.141592) * speed
+			if weapon == 0:
+				$blockbench_export/AnimationPlayer.play("swim")
+			elif weapon == 1 or weapon == 2:
+				$blockbench_export/AnimationPlayer.play("swim with gun")
 		else:
 			velocity.z = move_toward(velocity.z, 0, speed)
-			if is_on_floor():
-				if weapon == 0:
-					$blockbench_export/AnimationPlayer.play("stand by water")
-				elif weapon == 1 or weapon == 2:
-					$blockbench_export/AnimationPlayer.play("stand by with gun")
+			if weapon == 0:
+				$blockbench_export/AnimationPlayer.play("stand by water")
+			elif weapon == 1 or weapon == 2:
+				$blockbench_export/AnimationPlayer.play("stand by with gun")
+	
+		if Input.is_action_pressed("ui_right"):
+			$blockbench_export.rotation_degrees.x += -8
+		elif Input.is_action_pressed("ui_left"):
+			$blockbench_export.rotation_degrees.x += +8
+		velocity.z = velocity.z * 0.95
 		
-		if velocity.z < 0:
-			$blockbench_export.rotation_degrees.y = 0
-		elif velocity.z > 0:
-			$blockbench_export.rotation_degrees.y = -180
-		
-		if Input.is_action_pressed("ui_left"):
-			rotate_x(0.05)
-			velocity.x = 0
-		elif Input.is_action_pressed("ui_right"):
-			rotate_x(-0.05)
-			velocity.x = 0
-		
-		if is_on_floor():
-			if Input.is_action_pressed("up_arrow"):
-				if weapon == 0:
-					$blockbench_export/AnimationPlayer.play("jump")
-				elif weapon == 1 or weapon == 2:
-					$blockbench_export/AnimationPlayer.play("jump with gun")
-				if is_on_wall():
-					velocity.y = jump_power
-				else:
-					velocity.y = jump_power
+		#if is_on_floor():
+			#if Input.is_action_pressed("up_arrow"):
+				#if weapon == 0:
+					#$blockbench_export/AnimationPlayer.play("jump")
+				#elif weapon == 1 or weapon == 2:
+					#$blockbench_export/AnimationPlayer.play("jump with gun")
+				#if is_on_wall():
+					#velocity.y = jump_power
+				#else:
+					#velocity.y = jump_power
 				
 	if Input.is_action_pressed("slot1"):
 		weapon = 1
@@ -129,8 +123,9 @@ func _rollback_tick(delta, _tick, _is_fresh):
 	# multiplying velocity by NetworkTime.physics_factor compensates for it
 	velocity *= NetworkTime.physics_factor
 	
-	# FORZAR el eje X a cero para evitar "drifting"
-	velocity.x = 0
+	# reducir velocidad en el eje X para evitar "drifting"
+
+	velocity.x = velocity.x * 0.95
 	move_and_slide()
 	
 	global_position.x = 0
